@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Our beautiful things</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fdf9f2">
+<meta name="apple-mobile-web-app-title" content="Our jars">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login" hidden>
+  <img class="garland" src="art/garland.webp" alt="">
+  <h1>Our beautiful things</h1>
+  <p id="loginAsk">Who’s here?</p>
+  <div class="who">
+    <button type="button" data-who="j"><span class="face"><img src="art/bunny.webp" alt=""></span><b></b></button>
+    <button type="button" data-who="n"><span class="face"><img src="art/mouse.webp" alt=""></span><b></b></button>
+  </div>
+  <form id="pwForm" hidden>
+    <input id="email" type="email" autocomplete="username" hidden>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button id="pwGo">Come in</button>
+  </form>
+  <p id="loginMsg" role="status"></p>
+</section>
+
+<div id="app" hidden>
+<section class="hero">
+  <img class="garland" src="art/garland.webp" alt="">
+  <h1>Our beautiful things</h1>
+  <div id="bubble" aria-live="polite"></div>
+  <div class="stage">
+    <div class="side" id="side-j"><img class="pet" src="art/bunny.webp" alt="A bunny in a striped scarf holding up a heart">
+      <button class="jar" data-jar="j"><img src="art/jar-j-back.webp" alt=""><span class="bits"></span><img src="art/jar-j-front.webp" alt=""><span class="tag"></span><img class="lid" src="art/lid-j.webp" alt=""></button></div>
+    <div class="side" id="side-n"><img class="pet" src="art/mouse.webp" alt="A mouse in a flowery scarf holding up a star">
+      <button class="jar" data-jar="n"><img src="art/jar-n-back.webp" alt=""><span class="bits"></span><img src="art/jar-n-front.webp" alt=""><span class="tag"></span><img class="lid" src="art/lid-n.webp" alt=""></button></div>
+  </div>
+</section>
+<section class="write" id="write">
+  <div class="inner">
+    <div id="openBox" hidden><h2>It’s December 31st!</h2><p id="openSub"></p><button id="openBtn">Open the jars</button></div>
+    <div class="tabs" role="tablist"><button role="tab" id="tab-j" data-tab="j"></button><button role="tab" id="tab-n" data-tab="n"></button></div>
+    <h2 id="head"></h2>
+    <p id="sub"></p>
+    <div id="act" class="row"></div>
+    <form id="form" hidden>
+      <textarea id="note" maxlength="500" aria-label="Your note"></textarea>
+      <fieldset id="papers"><legend>Paper</legend></fieldset>
+      <fieldset id="shapes"><legend>Fold into</legend></fieldset>
+      <div class="row"><button id="save">Drop it in the jar</button><button type="button" class="soft" id="cancel" hidden>Cancel</button></div>
+    </form>
+    <p id="msg" role="status"></p>
+  </div>
+</section>
+<section class="year">
+  <h2>Our year, week by week</h2>
+  <p id="ys"></p>
+  <div id="weeks"></div>
+  <div id="years" class="row"></div>
+  <p class="foot"><span id="presence"></span> <button class="link" id="out">Sign out</button></p>
+</section>
+</div>
+
+<dialog id="read" aria-label="Reading our notes">
+  <div class="top"><div class="pair"><span class="face" id="f-j"><img src="art/bunny.webp" alt=""></span><span class="face" id="f-n"><img src="art/mouse.webp" alt=""></span></div><span id="together"></span><button class="soft" id="close">Close</button></div>
+  <div id="lobby"><h2 id="lt"></h2><p id="lp"></p><button class="soft" id="alone"></button></div>
+  <div id="card" hidden aria-live="polite"></div>
+  <div class="nav" hidden id="nav"><button class="soft" id="prev">Back</button><button class="heart" id="heart" aria-label="Send a heart"><img src="art/note-heart-rose.webp" alt=""></button><button id="next">Next</button></div>
+  <p id="pos"></p>
+</dialog>
+<div id="demo" hidden></div>
+<script src="config.js"></script>
+<script src="backend.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
