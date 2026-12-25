@@ -12,6 +12,9 @@ window.JARS = {
   // The first year of the jars.
   firstYear: 2027,
 
+  // true: the notes of week 1 can go in before 1 January.
+  startEarly: true,
+
   // Paste your own values from Firebase > Project settings > Your apps.
   // While apiKey is empty the page runs as a demo and saves nothing online.
   firebase: {

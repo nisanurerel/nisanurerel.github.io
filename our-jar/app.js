@@ -14,7 +14,7 @@ const canOpen=()=>now().getTime()>=Date.UTC(Y,11,30,21);
 const day=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
 const daysTo=d=>Math.round(day(d)-day(now()));
 // Weeks run in sevens from 1 January; the 52nd also takes 31 December.
-const curWeek=()=>{const d=now();return d.getFullYear()<Y?-1:d.getFullYear()>Y?51:Math.min(51,Math.floor((day(d)-day(new Date(Y,0,1)))/7))};
+const curWeek=()=>{const d=now();return d.getFullYear()<Y?(C.startEarly?0:-1):d.getFullYear()>Y?51:Math.min(51,Math.floor((day(d)-day(new Date(Y,0,1)))/7))};
 const fmt=d=>d.toLocaleDateString('en-US',{day:'numeric',month:'short'});
 const span=w=>fmt(new Date(Y,0,1+w*7))+' to '+fmt(w===51?new Date(Y,11,31):new Date(Y,0,7+w*7));
 const pl=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -58,7 +58,7 @@ function bubble(){
   else if(c<0)t=`${pl(daysTo(new Date(Y,0,1)),'day')} until our jars open!`;
   else if(canOpen())t='It’s time to open our jars!';
   else{const a=slots.has(id(c,me,me)),b=slots.has(id(c,me,other(me)));
-    t=a&&b?`Both notes are in! ${pl(daysTo(new Date(Y,11,31)),'day')} until we read them.`:a?`Now a little note for ${p}’s jar?`:b?'Now one for your own jar?':`This week: a note for your jar, and one for ${p}’s.`}
+    t=a&&b?`Both notes are in! ${pl(daysTo(new Date(Y,11,31)),'day')} until we read them.`:a?`Now a little note for ${p}’s jar?`:b?'Now one for your own jar?':now().getFullYear()<Y?`Our jars are open! A first note for yours, and one for ${p}’s?`:`This week: a note for your jar, and one for ${p}’s.`}
   $('bubble').textContent=t;
   $('presence').textContent=here(other(me))?`${p} is here right now`:'';
 }
@@ -71,7 +71,7 @@ function panel(){
   let form=false,h,t;
   if(c<0){h='Our jars open on January 1st';t='Every week, each of us adds one note to our own jar and one to the other’s. On December 31st we read them all together.'}
   else{
-    t=(sel===c?'This week':'Week '+(sel+1))+', '+span(sel);
+    t=(sel===c&&now().getFullYear()===Y?'This week':'Week '+(sel+1))+', '+span(sel);
     if(s&&!editing){h=`Your note is in ${jarName(jar)}`;act.append(btn('Unfold to edit',edit,1),btn('Take it out',takeOut,1))}
     else{form=ready;h=jar===me?'One beautiful thing':`Something for ${NAME[jar]}`}
   }
